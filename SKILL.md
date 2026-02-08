@@ -33,5 +33,27 @@ Draft-first memory management: **recall** + **capture** + **flush** + **apply**.
 - Local embeddings are generated in-process via `node-llama-cpp` using the same embedding model configured in `~/.openclaw/openclaw.json` (`agents.defaults.memorySearch.local.modelPath`).
 - Runtime data is stored under `data/` and should not be committed.
 
-## Files
-- See `README.md` for concrete CLI usage and repository details.
+## Usage
+
+### Plain-language interface (preferred)
+You can talk to Circuit normally:
+- "What’s in drafts?"
+- "Remember this: …"
+- "Flush before compaction."
+- "Apply/commit drafts." (approval-gated)
+
+When Circuit creates a draft during conversation, it should include a brief marker: **🧠**.
+
+### Internal commands (for debugging)
+Run from the skill directory:
+- `node src/cli.js index`
+- `node src/cli.js recall --query "..." --k 8`
+- `node src/cli.js capture --mode explicit --text "..."`
+- `node src/cli.js flush [--text "..."]`
+- `node src/cli.js drafts`
+- `node src/cli.js apply [--write]`
+
+## Notes
+- Drafts live in LanceDB (`data/lancedb/`) and are staged until applied.
+- Committed-state is tracked in `data/drafts-state.json` (robust on Windows).
+- Runtime data under `data/` is not meant for git.
