@@ -1,0 +1,17 @@
+{
+  "name": "memory-steward",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Draft-first memory management: recall + capture + flush.",
+  "scripts": {
+    "spike:embed": "node src/spike_embed.js",
+    "spike:lancedb": "node src/spike_lancedb.js",
+    "index": "node src/cli.js index",
+    "recall": "node src/cli.js recall --query"
+  },
+  "dependencies": {
+    "@lancedb/lancedb": "^0.8.0",
+    "node-llama-cpp": "^3.0.0"
+  }
+}
