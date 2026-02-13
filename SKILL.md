@@ -14,10 +14,10 @@ Draft-first memory management: **recall** + **capture** + **flush** + **apply**.
 - Flush mode can extract candidates when compaction is near.
 - Apply commits approved drafts into `memory/YYYY-MM-DD.md`.
 
-## Operating policy (Trip ↔ Circuit)
-- Circuit may add high-signal items to drafts with minimal fuss.
-- **Committing/applying drafts to real memory requires Trip approval** (for now).
-- When Circuit creates a draft during normal conversation, it should include a **🧠** marker.
+## Operating policy (Operator ↔ Approver)
+- The assistant may add high-signal items to drafts with minimal fuss.
+- **Committing/applying drafts to real memory requires human approval** (for now).
+- When the assistant creates a draft during normal conversation, it should include a **🧠** marker.
 
 ## Sticky errors
 - Use `type=error` drafts for persistent/tool-related issues.
@@ -36,13 +36,13 @@ Draft-first memory management: **recall** + **capture** + **flush** + **apply**.
 ## Usage
 
 ### Plain-language interface (preferred)
-You can talk to Circuit normally:
+You can talk to the assistant normally:
 - "What’s in drafts?"
 - "Remember this: …"
 - "Flush before compaction."
 - "Apply/commit drafts." (approval-gated)
 
-When Circuit creates a draft during conversation, it should include a brief marker: **🧠**.
+When the assistant creates a draft during conversation, it should include a brief marker: **🧠**.
 
 ### Internal commands (for debugging)
 Run from the skill directory:
